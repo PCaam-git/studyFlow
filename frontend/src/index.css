@@ -1,0 +1,150 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20352f;
+  background-color: #f5f8f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dfe7e3;
+}
+
+.header-content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  color: #294c43;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.navigation {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  color: #536a63;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #294c43;
+}
+
+.nav-link.active {
+  font-weight: 700;
+}
+
+.page-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.hero {
+  max-width: 700px;
+  margin: 3rem auto 0;
+  padding: 3.5rem;
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #dfe7e3;
+  border-radius: 16px;
+}
+
+.project-label {
+  margin: 0 0 1rem;
+  color: #52796f;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #20352f;
+  font-size: 3.5rem;
+}
+
+.subtitle {
+  margin: 1.25rem 0 2rem;
+  color: #52645e;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #52796f;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.primary-button {
+  color: #ffffff;
+  background-color: #52796f;
+}
+
+.primary-button:hover {
+  background-color: #41635b;
+}
+
+.secondary-button {
+  color: #52796f;
+  background-color: #ffffff;
+}
+
+.secondary-button:hover {
+  background-color: #eef4f1;
+}
+
+.simple-page {
+  max-width: 640px;
+  margin: 3rem auto 0;
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid #dfe7e3;
+  border-radius: 16px;
+}
+
+.simple-page h1 {
+  margin-top: 0;
+  color: #20352f;
+}
+
+.simple-page p {
+  margin-bottom: 2rem;
+  color: #52645e;
+  line-height: 1.6;
+}
