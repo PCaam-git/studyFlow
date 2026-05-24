@@ -5,7 +5,7 @@ import type {
   StoredSession,
 } from "../types/auth";
 
-const API_URL = "http://localhost:8080";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const SESSION_KEY = "studyFlow_session";
 
