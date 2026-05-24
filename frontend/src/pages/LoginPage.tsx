@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import ErrorMessage from '../components/ErrorMessage'
 import { useAuth } from '../auth/AuthContext'
 
@@ -14,6 +14,9 @@ function LoginPage() {
   const { login } = useAuth()
 
   const navigate = useNavigate()
+  const location = useLocation()
+
+  const registrationSuccess = location.state?.registrationSuccess === true
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     // Evita que el formulario recargue la página completa.
@@ -43,6 +46,12 @@ function LoginPage() {
       <p className="form-introduction">
         Accede para consultar tus talleres e inscripciones.
       </p>
+
+      {registrationSuccess && (
+        <p className="success-message" role="status">
+          Cuenta creada correctamente. Ya puedes iniciar sesión.
+        </p>
+      )}
 
       <form className="auth-form" onSubmit={handleSubmit}>
         <div className="form-field">

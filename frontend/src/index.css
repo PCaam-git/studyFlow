@@ -272,3 +272,16 @@ a {
 .welcome-message p {
   margin: 0;
 }
+
+.register-page {
+  max-width: 560px;
+}
+
+.success-message {
+  margin: 0 0 1.5rem;
+  padding: 0.8rem;
+  color: #24583d;
+  background-color: #dff3e6;
+  border: 1px solid #b5dfc4;
+  border-radius: 8px;
+}
