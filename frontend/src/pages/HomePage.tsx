@@ -1,16 +1,17 @@
 import { Link } from "react-router-dom";
-import { useAuth } from '../auth/AuthContext'
+import { useAuth } from "../auth/AuthContext";
 
 function HomePage() {
   // modifica el contenido segun si hay o no una sesion activa
-  const { session, isAuthenticated } = useAuth()
-  
-return (
+  const { session, isAuthenticated } = useAuth();
+
+  return (
     <section className="hero">
       <h1>studyFlow</h1>
 
       <p className="subtitle">
-        Consulta los talleres formativos y gestiona tus inscripciones de forma sencilla.
+        Consulta los talleres formativos y gestiona tus inscripciones de forma
+        sencilla.
       </p>
 
       {!isAuthenticated && (
@@ -28,12 +29,30 @@ return (
       {isAuthenticated && (
         <div className="welcome-message">
           <p>
-            Sesión iniciada como <strong>{session?.user.username}</strong>
+            Sesión iniciada como <strong>{session?.user.username}</strong>.
           </p>
+
+          {session?.user.role === "USER" && (
+            <Link
+              className="primary-button dashboard-access-button"
+              to="/dashboard"
+            >
+              Ir a mi panel
+            </Link>
+          )}
+
+          {session?.user.role === "ADMIN" && (
+            <Link
+              className="primary-button dashboard-access-button"
+              to="/admin"
+            >
+              Ir a administración
+            </Link>
+          )}
         </div>
       )}
     </section>
-  )
+  );
 }
 
-export default HomePage
+export default HomePage;

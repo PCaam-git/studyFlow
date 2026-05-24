@@ -11,7 +11,7 @@ interface AuthContextValue {
   session: StoredSession | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
-  login: (loginData: LoginRequest) => Promise<void>;
+  login: (loginData: LoginRequest) => Promise<StoredSession>;
   logout: () => void;
 }
 
@@ -30,11 +30,13 @@ export function AuthProvider({ children }: AuthProviderProps) {
   );
 
   // Si las credenciales son correctas, se guarda sesión tanto en el estado global como en localStorage, asi mantiene la sesión activa aunque se recargue la página.
-  async function login(loginData: LoginRequest): Promise<void> {
+  async function login(loginData: LoginRequest): Promise<StoredSession> {
     const newSession = await loginRequest(loginData);
 
     saveSession(newSession);
     setSession(newSession);
+
+    return newSession;
   }
 
   function logout(): void {

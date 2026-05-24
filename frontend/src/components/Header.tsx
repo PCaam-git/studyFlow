@@ -1,16 +1,16 @@
-import { NavLink, useNavigate } from 'react-router-dom'
-import { useAuth } from '../auth/AuthContext'
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
 
 function Header() {
-  const { session, isAuthenticated, logout } = useAuth()
+  const { session, isAuthenticated, logout } = useAuth();
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   function handleLogout() {
-// se elimina la sesion del localStorage
-    logout()
+    // se elimina la sesion del localStorage
+    logout();
     // y redirige a la página inicial
-    navigate('/')
+    navigate("/");
   }
 
   return (
@@ -22,7 +22,9 @@ function Header() {
 
         <nav className="navigation" aria-label="Navegación principal">
           <NavLink
-            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            className={({ isActive }) =>
+              isActive ? "nav-link active" : "nav-link"
+            }
             to="/"
           >
             Inicio
@@ -31,14 +33,18 @@ function Header() {
           {!isAuthenticated && (
             <>
               <NavLink
-                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                className={({ isActive }) =>
+                  isActive ? "nav-link active" : "nav-link"
+                }
                 to="/login"
               >
                 Iniciar sesión
               </NavLink>
 
               <NavLink
-                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                className={({ isActive }) =>
+                  isActive ? "nav-link active" : "nav-link"
+                }
                 to="/register"
               >
                 Registrarse
@@ -48,11 +54,37 @@ function Header() {
 
           {isAuthenticated && (
             <>
+              {session?.user.role === "USER" && (
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                  to="/dashboard"
+                >
+                  Mi panel
+                </NavLink>
+              )}
+
+              {session?.user.role === "ADMIN" && (
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                  to="/admin"
+                >
+                  Administración
+                </NavLink>
+              )}
+
               <span className="session-user">
                 Hola, {session?.user.username}
               </span>
 
-              <button className="logout-button" type="button" onClick={handleLogout}>
+              <button
+                className="logout-button"
+                type="button"
+                onClick={handleLogout}
+              >
                 Cerrar sesión
               </button>
             </>
@@ -60,7 +92,7 @@ function Header() {
         </nav>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;
