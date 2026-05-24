@@ -10,7 +10,7 @@ export interface Workshop {
     price: number;
     minimumParticipants: number;
     maxCapacity: number;
-    isOnline: boolean;
+    online: boolean;
     status: string;
     speakerId: number;
     speakerName: string;
