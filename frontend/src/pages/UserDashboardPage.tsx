@@ -196,7 +196,6 @@ function UserDashboardPage() {
                   <th>Fecha</th>
                   <th>Modalidad</th>
                   <th>Precio</th>
-                  <th>Acción</th>
                 </tr>
               </thead>
 
@@ -212,7 +211,7 @@ function UserDashboardPage() {
                         className="table-link"
                         to={`/workshops/${workshop.id}`}
                       >
-                        Ver detalle
+                        Ver taller
                       </Link>
                     </td>
                   </tr>
@@ -240,7 +239,6 @@ function UserDashboardPage() {
                   <th>Taller</th>
                   <th>Fecha del taller</th>
                   <th>Fecha de inscripción</th>
-                  <th>Acción</th>
                 </tr>
               </thead>
 

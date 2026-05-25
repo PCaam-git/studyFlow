@@ -3,7 +3,10 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import ErrorMessage from "../components/ErrorMessage";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { createRegistration } from "../services/registrationApi";
+import {
+  createRegistration,
+  getUserRegistrations,
+} from "../services/registrationApi";
 import { getWorkshopById } from "../services/workshopApi";
 import type { Workshop } from "../types/workshop";
 import { formatDate } from "../utils/dashboardUtils";
@@ -18,12 +21,15 @@ function WorkshopDetailPage() {
   const navigate = useNavigate();
 
   const [workshop, setWorkshop] = useState<Workshop | null>(null);
+
+  // indica si el usuario ya tiene una inscripcion asociada al taller
+  const [isAlreadyRegistered, setIsAlreadyRegistered] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isRegistering, setIsRegistering] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    async function loadWorkshop() {
+    async function loadWorkshopDetail() {
       const workshopId = Number(id);
 
       if (Number.isNaN(workshopId)) {
@@ -32,12 +38,30 @@ function WorkshopDetailPage() {
         return;
       }
 
+      if (!session) {
+        setError("No se ha podido comprobar tu sesión.");
+        setIsLoading(false);
+        return;
+      }
+
       setIsLoading(true);
       setError("");
 
       try {
-        const loadedWorkshop = await getWorkshopById(workshopId);
+        // se cargan a la vez las inscripciones y el taller para saber si debe mostrarse o no el boton
+        const [loadedWorkshop, loadedRegistrations] = await Promise.all([
+          getWorkshopById(workshopId),
+          getUserRegistrations(session.user.id, session.token),
+        ]);
+
         setWorkshop(loadedWorkshop);
+
+        // comprueba en las inscripciones del usuario si alguna coincide con el talle que esta viendo
+        const alreadyRegistered = loadedRegistrations.some(
+          (registration) => registration.workshopId === workshopId,
+        );
+
+        setIsAlreadyRegistered(alreadyRegistered);
       } catch {
         setError("No se ha podido cargar la información del taller.");
       } finally {
@@ -45,8 +69,8 @@ function WorkshopDetailPage() {
       }
     }
 
-    void loadWorkshop();
-  }, [id]);
+    void loadWorkshopDetail();
+  }, [id, session]);
 
   async function handleRegistration() {
     if (!session || !workshop) {
@@ -171,14 +195,20 @@ function WorkshopDetailPage() {
 
         {error && <ErrorMessage message={error} />}
 
-        <button
-          className="primary-button registration-button"
-          type="button"
-          onClick={() => void handleRegistration()}
-          disabled={isRegistering}
-        >
-          {isRegistering ? "Realizando inscripción..." : "Inscribirme"}
-        </button>
+        {isAlreadyRegistered ? (
+          <p className="registration-status" role="status">
+            Inscrito en este taller
+          </p>
+        ) : (
+          <button
+            className="primary-button registration-button"
+            type="button"
+            onClick={() => void handleRegistration()}
+            disabled={isRegistering}
+          >
+            {isRegistering ? "Realizando inscripción..." : "Inscribirme"}
+          </button>
+        )}
       </article>
     </section>
   );
