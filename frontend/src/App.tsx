@@ -8,6 +8,7 @@ import RequireAuth from "./auth/RequireAuth";
 import RequireRole from "./auth/RequireRole";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
 import UserDashboardPage from "./pages/UserDashboardPage";
+import WorkshopDetailPage from "./pages/WorkshopDetailPage";
 
 function App() {
   return (
@@ -22,6 +23,16 @@ function App() {
             <RequireAuth>
               <RequireRole allowedRoles={["USER"]}>
                 <UserDashboardPage />
+              </RequireRole>
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/workshops/:id"
+          element={
+            <RequireAuth>
+              <RequireRole allowedRoles={["USER"]}>
+                <WorkshopDetailPage />
               </RequireRole>
             </RequireAuth>
           }

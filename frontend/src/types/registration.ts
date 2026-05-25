@@ -9,3 +9,12 @@ export interface UserRegistration {
     workshopStartDate: string;
     workshopStatus: string;
 }
+
+// Datos necesarios para crear una inscripción a un taller.
+// Cada inscripción se realizará siempre para una única plaza
+export interface RegistrationRequest {
+  numberOfTickets: number;
+  userId: number;
+  workshopId: number;
+  paymentStatus: string;
+}

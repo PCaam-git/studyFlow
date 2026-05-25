@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import ErrorMessage from "../components/ErrorMessage";
 import LoadingSpinner from "../components/LoadingSpinner";
@@ -16,8 +17,11 @@ import {
 } from "../utils/dashboardUtils";
 
 function UserDashboardPage() {
-
   const { session } = useAuth();
+
+  const location = useLocation();
+
+  const registrationSuccess = location.state?.registrationSuccess === true;
 
   const [workshops, setWorkshops] = useState<Workshop[]>([]);
   const [registrations, setRegistrations] = useState<UserRegistration[]>([]);
@@ -26,8 +30,7 @@ function UserDashboardPage() {
   const [error, setError] = useState("");
 
   const [query, setQuery] = useState("");
-  const [modalityFilter, setModalityFilter] =
-    useState<ModalityFilter>("ALL");
+  const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("ALL");
   const [dateOrder, setDateOrder] = useState<DateOrder>("ASC");
 
   useEffect(() => {
@@ -40,7 +43,7 @@ function UserDashboardPage() {
       setError("");
 
       try {
- // promise.all carga a la vez las peticiones de talleres y registros
+        // promise.all carga a la vez las peticiones de talleres y registros
         const [loadedWorkshops, loadedRegistrations] = await Promise.all([
           getWorkshops(),
           getUserRegistrations(session.user.id, session.token),
@@ -81,10 +84,16 @@ function UserDashboardPage() {
         <h1>Mi espacio</h1>
 
         <p>
-          Hola, <strong>{session?.user.username}</strong>. Aquí puedes consultar los talleres disponibles y
-          revisar tus inscripciones.
+          Hola, <strong>{session?.user.username}</strong>. Aquí puedes consultar
+          los talleres disponibles y revisar tus inscripciones.
         </p>
       </div>
+
+      {registrationSuccess && (
+        <p className="success-message dashboard-success-message" role="status">
+          Tu inscripción se ha realizado correctamente.
+        </p>
+      )}
 
       <div className="user-summary-layout">
         <article className="next-workshop-card">
@@ -97,16 +106,24 @@ function UserDashboardPage() {
               <p className="next-workshop-date">
                 {formatDate(nextRegistration.workshopStartDate)}
               </p>
+
+              <Link
+                className="secondary-button detail-link"
+                to={`/workshops/${nextRegistration.workshopId}`}
+              >
+                Ver detalle
+              </Link>
             </>
           ) : (
-            <p className="empty-highlight">
-              No tienes ningún taller pendiente
-            </p>
+            <p className="empty-highlight">No tienes ningún taller pendiente</p>
           )}
         </article>
 
         <div className="summary-cards">
-          <SummaryCard title="Talleres para explorar" value={workshops.length} />
+          <SummaryCard
+            title="Talleres para explorar"
+            value={workshops.length}
+          />
           <SummaryCard title="Mis inscripciones" value={registrations.length} />
         </div>
       </div>
@@ -179,6 +196,7 @@ function UserDashboardPage() {
                   <th>Fecha</th>
                   <th>Modalidad</th>
                   <th>Precio</th>
+                  <th>Acción</th>
                 </tr>
               </thead>
 
@@ -189,6 +207,14 @@ function UserDashboardPage() {
                     <td>{formatDate(workshop.startDate)}</td>
                     <td>{workshop.online ? "Online" : "Presencial"}</td>
                     <td>{workshop.price.toFixed(2)} €</td>
+                    <td>
+                      <Link
+                        className="table-link"
+                        to={`/workshops/${workshop.id}`}
+                      >
+                        Ver detalle
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -214,6 +240,7 @@ function UserDashboardPage() {
                   <th>Taller</th>
                   <th>Fecha del taller</th>
                   <th>Fecha de inscripción</th>
+                  <th>Acción</th>
                 </tr>
               </thead>
 
@@ -223,6 +250,14 @@ function UserDashboardPage() {
                     <td>{registration.workshopName}</td>
                     <td>{formatDate(registration.workshopStartDate)}</td>
                     <td>{formatDate(registration.registrationDate)}</td>
+                    <td>
+                      <Link
+                        className="table-link"
+                        to={`/workshops/${registration.workshopId}`}
+                      >
+                        Ver detalle
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
