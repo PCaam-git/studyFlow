@@ -6,7 +6,7 @@ function AppLayout() {
         <>
             <Header />
 
-            <main className="main-content">
+            <main className="page-container">
                 <Outlet /> {/*representa el contenido de la ruta actual.*/}
             </main>
         </>
