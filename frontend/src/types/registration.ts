@@ -18,3 +18,13 @@ export interface RegistrationRequest {
   workshopId: number;
   paymentStatus: string;
 }
+
+// Datos necesarios para el panel de administracion.
+export interface AdminRegistration {
+  id: number;
+  registrationDate: string;
+  numberOfTickets: number;
+  paymentStatus: string;
+  username: string;
+  workshopName: string;
+}

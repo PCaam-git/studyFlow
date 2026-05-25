@@ -1,7 +1,7 @@
 // GET /users/{id}/registrations
 import type {
   UserRegistration,
-  RegistrationRequest,
+  RegistrationRequest, AdminRegistration,
 } from "../types/registration";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -45,4 +45,26 @@ export async function createRegistration(
   if (!response.ok) {
     throw new Error("No se ha podido realizar la inscripción");
   }
+}
+
+// Recoge todas las inscripciones
+// Endpoint solo para usuario con rol Admin.
+export async function getAllRegistrations(
+  token: string,
+): Promise<AdminRegistration[]> {
+  const response = await fetch(`${API_URL}/registrations`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+});
+
+if (response.status === 204) {
+  return [];
+}
+
+if (!response.ok) {
+  throw new Error("No se han podido cargar las inscripciones registradas");
+}
+
+return await response.json();
 }
